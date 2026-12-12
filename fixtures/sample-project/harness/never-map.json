@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "file": "AGENTS.md",
+      "word": "Never"
+    },
+    {
+      "file": "spdd/protocol.md",
+      "word": "Never"
+    }
+  ],
+  "rules": [
+    {
+      "match": "Never treat it as a template",
+      "coverage": "none",
+      "sensors": [],
+      "note": "Fixture wording; nothing to sense."
+    },
+    {
+      "match": "Never start work",
+      "coverage": "none",
+      "sensors": [],
+      "note": "Owner authority is a review question."
+    }
+  ]
+}

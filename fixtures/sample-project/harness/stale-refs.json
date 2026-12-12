@@ -1,0 +1,14 @@
+{
+  "scope": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "spdd/**",
+    "harness/**"
+  ],
+  "exclude": [
+    "harness/checks/**",
+    "harness/tests/**",
+    "harness/stale-refs.json"
+  ],
+  "baseline": []
+}
