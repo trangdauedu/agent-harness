@@ -1,0 +1,2515 @@
+{
+  "description": "Shared receipt contract v1 cases (harness/receipts.md). Each case runs in a temporary repository root that holds the file log.txt and the directory dir. Every checker of the contract must return the exit code given.",
+  "files": ["log.txt"],
+  "directories": ["dir"],
+  "cases": [
+    {
+      "name": "automated PASS",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "FAIL without ready",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "FAIL",
+        "ready": false,
+        "limitation": "one failed",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "ready on FAIL",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "FAIL",
+        "ready": true,
+        "limitation": "failed",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "PASS with a required ID not executed",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one", "two"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "PASS with nothing executed",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 0,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": [],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "unrelated skip with limitation",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "unrelated excluded",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 1
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": ["unrelated"]
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "unrelated skip without limitation",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 1
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": ["unrelated"]
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "required ID skipped",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "unrelated excluded",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 1
+        },
+        "selection": {
+          "required": ["one", "unrelated"],
+          "executed": ["one"],
+          "skipped": ["unrelated"]
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "executed and skipped overlap",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "unrelated excluded",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 1
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": ["one"]
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "manual PASS",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "manual",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "observation": "Observed correct root parity"
+      },
+      "exit": 0
+    },
+    {
+      "name": "timestamp with trailing newline",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z\n",
+        "kind": "manual",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "observation": "Observed correct root parity"
+      },
+      "exit": 2
+    },
+    {
+      "name": "manual PASS without observation",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "manual",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "observation": ""
+      },
+      "exit": 1
+    },
+    {
+      "name": "manual with automated field",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "manual",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "observation": "Observed correct root parity",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"ready\": \"true\"}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": "true",
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"result\": \"pass\"}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "pass",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"unexpected\": true}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "unexpected": true
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"schema_version\": 2}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 2,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"counts\": {\"executed\": -1, \"skipped\": 0}}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": -1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"counts\": {\"executed\": 1.5, \"skipped\": 0}}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1.5,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"selection\": {\"required\": \"one\", \"executed\": [\"one\"], \"skipped\": []}}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": "one",
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"selection\": {\"required\": [\"one\", \"one\"], \"executed\": [\"one\"], \"skipped\": []}}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one", "one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"counts\": null}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": null,
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"kind\": \"robot\"}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "robot",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"timestamp\": \"yesterday\"}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "yesterday",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"timestamp\": \"2026-02-30T09:00:00Z\"}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-02-30T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "invalid shape {\"id\": \"\"}",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "BLOCKED without limitation",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "BLOCKED",
+        "ready": false,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "PASS without evidence_ref",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "PASS with a missing evidence file",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "missing.log",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "PASS with zero executed count",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": true,
+        "limitation": "",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 0,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver on PASS",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "PASS",
+        "ready": false,
+        "limitation": "reason",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver on FAIL",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "FAIL",
+        "ready": false,
+        "limitation": "reason",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver on BLOCKED",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "BLOCKED",
+        "ready": false,
+        "limitation": "reason",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver on NOT_RUN",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "NOT_RUN",
+        "ready": false,
+        "limitation": "reason",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver on NOT_APPLICABLE",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "NOT_APPLICABLE",
+        "ready": false,
+        "limitation": "reason",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "complete waiver",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "WAIVED",
+        "ready": false,
+        "limitation": "waived",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "WAIVED without waiver",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "WAIVED",
+        "ready": false,
+        "limitation": "waived",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver for another revision",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "WAIVED",
+        "ready": false,
+        "limitation": "waived",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "old",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "partial waiver",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "WAIVED",
+        "ready": false,
+        "limitation": "waived",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO"
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "WAIVED marked ready",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "WAIVED",
+        "ready": true,
+        "limitation": "waived",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver profile differs from runtime",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "WAIVED",
+        "ready": false,
+        "limitation": "waived",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "T1",
+          "scope_revision": "rev1",
+          "profile": "other",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "waiver for another gate",
+      "mode": "evidence",
+      "document": {
+        "schema_version": 1,
+        "id": "T1",
+        "revision": "rev1",
+        "runtime": "node",
+        "timestamp": "2026-10-28T09:00:00Z",
+        "kind": "automated",
+        "command_or_procedure": "pnpm test",
+        "result": "WAIVED",
+        "ready": false,
+        "limitation": "waived",
+        "evidence_ref": "log.txt",
+        "collector": "vitest unit",
+        "counts": {
+          "executed": 1,
+          "skipped": 0
+        },
+        "selection": {
+          "required": ["one"],
+          "executed": ["one"],
+          "skipped": []
+        },
+        "waiver": {
+          "authority_ref": "PO instruction",
+          "gate": "other",
+          "scope_revision": "rev1",
+          "profile": "node",
+          "reason": "bounded",
+          "risk": "runtime pending",
+          "follow_up": "Run qualified profile before release"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "planned NEW missing files",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "new/source.ts",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "evidence-stage missing files",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "evidence",
+        "entries": [
+          {
+            "path": "new/source.ts",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "REUSE of missing files",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "new/source.ts",
+            "disposition": "REUSE",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "unsafe path /etc/passwd",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "/etc/passwd",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "unsafe path ../escape.txt",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "../escape.txt",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "unsafe path new/../log.txt",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "new/../log.txt",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "unsafe path https://example.com",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "https://example.com",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "unsafe path C:\\escape.txt",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "C:\\escape.txt",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "unsafe path log.txt:12",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "log.txt:12",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "unsafe path log.txt#fragment",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "log.txt#fragment",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "empty path",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": [
+          {
+            "path": "",
+            "disposition": "NEW",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 2
+    },
+    {
+      "name": "directory reference",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "evidence",
+        "entries": [
+          {
+            "path": "dir",
+            "disposition": "NOT_NEEDED",
+            "owner": "team",
+            "test_ref": "new/test.ts",
+            "collector": "vitest",
+            "reason": "new behavior"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    {
+      "name": "NOT_NEEDED with reason",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "evidence",
+        "entries": [
+          {
+            "path": "log.txt",
+            "owner": "team",
+            "disposition": "NOT_NEEDED",
+            "reason": "documentation"
+          }
+        ]
+      },
+      "exit": 0
+    },
+    {
+      "name": "no entries",
+      "mode": "reference",
+      "document": {
+        "schema_version": 1,
+        "stage": "plan",
+        "entries": []
+      },
+      "exit": 2
+    },
+    {
+      "name": "fresh fingerprints",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "design fingerprint changed",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "design": "changed",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "contract fingerprint changed",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "design": "d1",
+          "contract": "changed",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "source fingerprint changed",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "changed",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "runtime fingerprint changed",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "changed",
+          "policy": "n/a:no policy"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "policy fingerprint changed",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "changed"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "missing dimensions",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "source": "s1"
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "unknown dimension",
+      "mode": "freshness",
+      "document": {
+        "schema_version": 1,
+        "recorded": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy"
+        },
+        "current": {
+          "design": "d1",
+          "contract": "c1",
+          "source": "s1",
+          "runtime": "r1",
+          "policy": "n/a:no policy",
+          "extra": "x"
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "create_pr with a blocked merge-only gate",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "merge with a blocked merge gate",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "merge",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "merge",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "no authority",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "read needs no authority",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "read",
+        "revision": "rev1",
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "MISSING authority",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "MISSING",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "authority for another revision",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "old",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "review required as a string",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": "false",
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "required review not run",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": true,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "required review PASS",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": true,
+          "result": "PASS",
+          "evidence_ref": "log.txt"
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "required review WAIVED",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": true,
+          "result": "WAIVED",
+          "waiver": {
+            "authority_ref": "PO instruction",
+            "gate": "independent_review",
+            "scope_revision": "rev1",
+            "profile": "node",
+            "reason": "bounded",
+            "risk": "runtime pending",
+            "follow_up": "Run qualified profile before release"
+          }
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "gate waiver on PASS",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "PASS",
+            "evidence_ref": "log.txt",
+            "waiver": {
+              "authority_ref": "PO instruction",
+              "gate": "T1",
+              "scope_revision": "rev1",
+              "profile": "node",
+              "reason": "bounded",
+              "risk": "runtime pending",
+              "follow_up": "Run qualified profile before release"
+            }
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "review waiver on PASS",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "PASS",
+          "evidence_ref": "log.txt",
+          "waiver": {
+            "authority_ref": "PO instruction",
+            "gate": "T1",
+            "scope_revision": "rev1",
+            "profile": "node",
+            "reason": "bounded",
+            "risk": "runtime pending",
+            "follow_up": "Run qualified profile before release"
+          }
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "gate waiver on FAIL",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "FAIL",
+            "evidence_ref": "log.txt",
+            "waiver": {
+              "authority_ref": "PO instruction",
+              "gate": "T1",
+              "scope_revision": "rev1",
+              "profile": "node",
+              "reason": "bounded",
+              "risk": "runtime pending",
+              "follow_up": "Run qualified profile before release"
+            }
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "review waiver on FAIL",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "FAIL",
+          "evidence_ref": "log.txt",
+          "waiver": {
+            "authority_ref": "PO instruction",
+            "gate": "T1",
+            "scope_revision": "rev1",
+            "profile": "node",
+            "reason": "bounded",
+            "risk": "runtime pending",
+            "follow_up": "Run qualified profile before release"
+          }
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "gate waiver on BLOCKED",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED",
+            "evidence_ref": "log.txt",
+            "waiver": {
+              "authority_ref": "PO instruction",
+              "gate": "T1",
+              "scope_revision": "rev1",
+              "profile": "node",
+              "reason": "bounded",
+              "risk": "runtime pending",
+              "follow_up": "Run qualified profile before release"
+            }
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "review waiver on BLOCKED",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "BLOCKED",
+          "evidence_ref": "log.txt",
+          "waiver": {
+            "authority_ref": "PO instruction",
+            "gate": "T1",
+            "scope_revision": "rev1",
+            "profile": "node",
+            "reason": "bounded",
+            "risk": "runtime pending",
+            "follow_up": "Run qualified profile before release"
+          }
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "gate waiver on NOT_RUN",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "NOT_RUN",
+            "evidence_ref": "log.txt",
+            "waiver": {
+              "authority_ref": "PO instruction",
+              "gate": "T1",
+              "scope_revision": "rev1",
+              "profile": "node",
+              "reason": "bounded",
+              "risk": "runtime pending",
+              "follow_up": "Run qualified profile before release"
+            }
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "review waiver on NOT_RUN",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN",
+          "evidence_ref": "log.txt",
+          "waiver": {
+            "authority_ref": "PO instruction",
+            "gate": "T1",
+            "scope_revision": "rev1",
+            "profile": "node",
+            "reason": "bounded",
+            "risk": "runtime pending",
+            "follow_up": "Run qualified profile before release"
+          }
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "gate waiver on NOT_APPLICABLE",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "NOT_APPLICABLE",
+            "evidence_ref": "log.txt",
+            "waiver": {
+              "authority_ref": "PO instruction",
+              "gate": "T1",
+              "scope_revision": "rev1",
+              "profile": "node",
+              "reason": "bounded",
+              "risk": "runtime pending",
+              "follow_up": "Run qualified profile before release"
+            }
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "review waiver on NOT_APPLICABLE",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_APPLICABLE",
+          "evidence_ref": "log.txt",
+          "waiver": {
+            "authority_ref": "PO instruction",
+            "gate": "T1",
+            "scope_revision": "rev1",
+            "profile": "node",
+            "reason": "bounded",
+            "risk": "runtime pending",
+            "follow_up": "Run qualified profile before release"
+          }
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "WAIVED gate without waiver",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "WAIVED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "duplicate gate IDs",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          },
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "review waiver for another revision",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["merge"],
+            "result": "BLOCKED"
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "WAIVED",
+          "waiver": {
+            "authority_ref": "PO instruction",
+            "gate": "independent_review",
+            "scope_revision": "old",
+            "profile": "node",
+            "reason": "bounded",
+            "risk": "runtime pending",
+            "follow_up": "Run qualified profile before release"
+          }
+        }
+      },
+      "exit": 1
+    },
+    {
+      "name": "required gate waived with its own ID",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["create_pr"],
+            "result": "WAIVED",
+            "waiver": {
+              "authority_ref": "PO instruction",
+              "gate": "LIVE",
+              "scope_revision": "rev1",
+              "profile": "named-full-auth-profile",
+              "reason": "bounded",
+              "risk": "runtime pending",
+              "follow_up": "Run qualified profile before release"
+            }
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 0
+    },
+    {
+      "name": "waiver missing follow_up",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [
+          {
+            "id": "LIVE",
+            "required_for": ["create_pr"],
+            "result": "WAIVED",
+            "waiver": {
+              "authority_ref": "PO instruction",
+              "gate": "LIVE",
+              "scope_revision": "rev1",
+              "profile": "node",
+              "reason": "bounded",
+              "risk": "runtime pending"
+            }
+          }
+        ],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 2
+    },
+    {
+      "name": "malformed gates document 1",
+      "mode": "gates",
+      "document": null,
+      "exit": 2
+    },
+    {
+      "name": "malformed gates document 2",
+      "mode": "gates",
+      "document": [],
+      "exit": 2
+    },
+    {
+      "name": "malformed gates document 3",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "gates": {}
+      },
+      "exit": 2
+    },
+    {
+      "name": "malformed gates document 4",
+      "mode": "gates",
+      "document": {
+        "schema_version": 1,
+        "action": "create_pr",
+        "revision": "rev1",
+        "authority": {
+          "status": "GRANTED",
+          "action": "create_pr",
+          "revision": "rev1",
+          "reference": "user request"
+        },
+        "gates": [null],
+        "independent_review": {
+          "required": false,
+          "result": "NOT_RUN"
+        }
+      },
+      "exit": 2
+    }
+  ]
+}

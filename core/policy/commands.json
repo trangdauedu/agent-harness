@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "note": "Source of the command policy. Edit this file, then run `python3 harness/policy/generate.py` to rewrite .claude/settings.json and .codex/rules/harness.rules. The policy only restricts: `forbidden` refuses, `prompt` stops for a person. Patterns match the command text an agent writes, so they are not a security boundary; the pre-push hook and branch protection are the layers that do not depend on the agent tool.",
+  "protected_branches": ["main"],
+  "rules": [
+    {
+      "id": "skip-hooks",
+      "decision": "forbidden",
+      "why": "Hooks are part of the gate. Fix what the hook reports instead of skipping it.",
+      "claude": [
+        "git * --no-verify *",
+        "git * --no-verify",
+        "git commit -n*",
+        "git * commit -n*",
+        "git commit * -n *",
+        "git commit * -n",
+        "git * commit * -n *",
+        "git * commit * -n"
+      ],
+      "codex": [
+        ["git", "commit", ["--no-verify", "-n"]],
+        ["git", "push", "--no-verify"],
+        ["git", "merge", "--no-verify"]
+      ],
+      "examples": [
+        "git commit --no-verify -m wip",
+        "git commit -n -m wip",
+        "git push --no-verify origin feature/x",
+        "git -C repo commit -m wip --no-verify",
+        "git merge --no-verify feature/x"
+      ]
+    },
+    {
+      "id": "force-push",
+      "decision": "forbidden",
+      "why": "A forced push rewrites shared history. Push a new commit, or use --force-with-lease on your own feature branch.",
+      "claude": [
+        "git push *--force *",
+        "git push *--force",
+        "git push -f*",
+        "git push * -f*",
+        "git * push *--force *",
+        "git * push *--force",
+        "git * push -f*",
+        "git * push * -f*",
+        "git push * +*",
+        "git * push * +*"
+      ],
+      "codex": [
+        ["git", "push", ["--force", "-f"]],
+        ["git", "push", ["origin", "upstream"], ["--force", "-f"]],
+        ["git", "push", ["origin", "upstream"], ["main", "HEAD"], ["--force", "-f"]]
+      ],
+      "examples": [
+        "git push --force origin feature/x",
+        "git push -f",
+        "git push origin --force",
+        "git push origin main --force",
+        "git push origin +feature/x",
+        "git -C repo push -f origin feature/x"
+      ]
+    },
+    {
+      "id": "lease-push-main",
+      "decision": "forbidden",
+      "why": "Main changes only through a merged pull request.",
+      "claude": [
+        "git push *--force-with-lease* main",
+        "git push *--force-with-lease* main *",
+        "git push *--force-with-lease*:main",
+        "git push *--force-with-lease*:main *",
+        "git push * main *--force-with-lease*",
+        "git push *:main *--force-with-lease*"
+      ],
+      "codex": [
+        ["git", "push", "--force-with-lease", ["origin", "upstream"], "main"],
+        ["git", "push", ["origin", "upstream"], "main", "--force-with-lease"]
+      ],
+      "examples": [
+        "git push --force-with-lease origin main",
+        "git push origin main --force-with-lease",
+        "git push --force-with-lease origin HEAD:main"
+      ]
+    },
+    {
+      "id": "hard-reset",
+      "decision": "prompt",
+      "why": "A hard reset discards uncommitted work. Ask the person first.",
+      "claude": ["git reset *--hard*", "git * reset *--hard*"],
+      "codex": [["git", "reset", "--hard"]],
+      "examples": [
+        "git reset --hard",
+        "git reset --hard origin/main",
+        "git -C repo reset --hard HEAD~1"
+      ]
+    },
+    {
+      "id": "unsigned-commit",
+      "decision": "prompt",
+      "why": "Commit signing is a repository setting. Ask the person before switching it off.",
+      "claude": [
+        "git * --no-gpg-sign*",
+        "git * commit.gpgsign=false*",
+        "git config *commit.gpgsign*false*",
+        "git * config *commit.gpgsign*false*"
+      ],
+      "codex": [
+        ["git", "commit", "--no-gpg-sign"],
+        ["git", "-c", "commit.gpgsign=false"],
+        ["git", "config", "commit.gpgsign", "false"]
+      ],
+      "examples": [
+        "git commit --no-gpg-sign -m x",
+        "git -c commit.gpgsign=false commit -m x",
+        "git config commit.gpgsign false"
+      ]
+    }
+  ],
+  "allowed": [
+    "git commit -m 'feat: add x'",
+    "git commit -F /tmp/msg.txt",
+    "git push -u origin feature/x",
+    "git push --force-with-lease origin feature/x",
+    "git -C repo push -u origin feature/x",
+    "git reset --soft HEAD~1",
+    "git status",
+    "git log --oneline -n 5"
+  ]
+}

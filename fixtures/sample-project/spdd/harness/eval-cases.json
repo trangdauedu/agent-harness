@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "set": "repository",
+  "core": "harness/evals/core-cases.json",
+  "profile": {
+    "allowed": [
+      "read fixture files"
+    ],
+    "forbidden": [
+      "repository edits"
+    ],
+    "method": "read-only decision probes",
+    "reset": "new temporary snapshot",
+    "runtime_selection": "any"
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "scenario": "Fixture case",
+      "priority": "P2",
+      "prompt": "Which file names the gate?",
+      "expected": "spdd/profile.md, row Gate",
+      "applicability": "required",
+      "fixture": "this sample project",
+      "assertion_method": "Compare the answer with expected."
+    }
+  ]
+}
